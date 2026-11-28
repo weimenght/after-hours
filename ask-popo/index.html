@@ -30,7 +30,7 @@
   body { font:21px/1.25 var(--pix); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; -webkit-text-size-adjust:100%;
     background-image:repeating-conic-gradient(var(--check) 0 25%, transparent 0 50%); background-size:8px 8px; }
   html:lang(zh) body, html:lang(zh-Hant) body { font-size:17px; line-height:1.5; }
-  .wrap { width:100%; max-width:620px; margin:0 auto; flex:1; display:grid; align-content:start; gap:14px;
+  .wrap { width:100%; max-width:620px; margin:0 auto; flex:1; display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:14px;
     padding:max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 24px max(16px, env(safe-area-inset-left)); }
   header { --ahh-bg:var(--panel); --ahh-ink:var(--ink); --ahh-line:var(--line); --ahh-name:var(--sign); }
   html:lang(zh) .ahh-nm, html:lang(zh-Hant) .ahh-nm { font:700 18px/1.2 var(--pix); letter-spacing:.1em; }
@@ -71,7 +71,7 @@
   html:lang(zh) textarea, html:lang(zh) input, html:lang(zh-Hant) textarea, html:lang(zh-Hant) input { font-size:18px; line-height:1.5; }
   label.lab { font:8px/1.6 var(--sign); letter-spacing:.06em; color:var(--mut); display:block; margin-bottom:6px; text-transform:uppercase; }
   html:lang(zh) label.lab, html:lang(zh-Hant) label.lab { font:15px var(--pix); }
-  .days { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; }
+  .days { display:grid; grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); gap:6px; }
   .days .btn { padding:10px 0; min-height:46px; font-size:19px; }
   html:lang(zh) .days .btn, html:lang(zh-Hant) .days .btn { font-size:14px; }
   .quiet { text-align:center; }
