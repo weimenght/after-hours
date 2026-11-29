@@ -27,6 +27,8 @@
       background-repeat:no-repeat; background-size:100% 780px; background-color:transparent; }
     /* the page warms as you read on (Nov 13, the owner: "when scrolling down, the web page gradually glows… at the end it goes to the buildings with the lit windows") */
     html { --glow:0; }
+    /* Keep the lamplight above the body background, including the shared dark-mode skin, but below all content. */
+    body { isolation:isolate; }
     body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:radial-gradient(140% 80% at 50% 112%, rgba(246,182,91,.34) 0%, rgba(232,121,74,.14) 42%, rgba(232,121,74,0) 72%),
                  linear-gradient(180deg, rgba(18,15,24,0) 40%, rgba(58,34,23,.35) 100%);
