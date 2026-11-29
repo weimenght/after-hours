@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="game" src="/fbkit/fb.js?v=81e07c19cd"></script>
+<meta charset="utf-8"><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="game" src="/fbkit/fb.js?v=ff3584ef8d"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>after-hours</title>
 <meta name="description" content="Everything Wei makes after hours, in one place on your phone. Small, free things that end off the screen, next to someone.">
@@ -519,7 +519,7 @@ html.desk .tchips{order:4}
 .xlang button{padding:6px 10px;border-radius:999px;font:500 12.5px/1 var(--sans);color:var(--paper);opacity:.7}
 .xlang button[aria-pressed="true"]{opacity:1;background:rgba(242,163,58,.18);color:var(--lamp)}
 html.light .xlang button{color:#2A2230}
-html.light .xlang button[aria-pressed="true"]{color:#8A5410}
+html.light :is(.xlang button[aria-pressed="true"],.nbp small,.mhost small,.w h2){color:#8A5410}
 .home.edit .rest{visibility:hidden}
 .rtrack{position:relative;height:44px;border-radius:999px;background:rgba(236,230,218,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .rtx{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px 0 48px;font:500 14.5px/1 var(--sans);letter-spacing:.01em;white-space:nowrap;color:transparent;background:linear-gradient(90deg,rgba(236,230,218,.42) 0,rgba(236,230,218,.42) 40%,#fff 50%,rgba(236,230,218,.42) 60%,rgba(236,230,218,.42) 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;animation:rshine 3.6s linear infinite;pointer-events:none}
@@ -1060,7 +1060,7 @@ html.light .ntl a,html.light .ntl button{background:rgba(0,0,0,.035)}
   var MAIL_WM = "weimeng@protonmail.com";
   var $ = function (id) { return document.getElementById(id); }, qa = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function li() { var l = window.FBL ? FBL.get() : (get("ah_lang") || "en"); var i = L.indexOf(l); return i < 0 ? 0 : i; }
-  function w(k) { var v = (DESK && W[k + "_d"]) || W[k]; return v ? (v[li()] || v[0]) : k; }   // on a computer, "the phone" becomes the screen (key_d)
+  function w(k) { var v = (DESK && W[k + "_d"]) || W[k]; if(!v&&k.indexOf("q_ch_")===0&&window.FBCanon){var note=(FBCanon.chapter.phone||[]).find(function(n){return "q_"+n.id===k;});if(note)v=note.text;} return v ? (v[li()] || v[0]) : k; }   // on a computer, "the phone" becomes the screen (key_d)
   var DESK = false;
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
@@ -2619,6 +2619,7 @@ html.light .ntl a,html.light .ntl button{background:rgba(0,0,0,.035)}
     b1: "popo", b2: "mei", b3: "wei", b4: "cats", b5: "mantou", b6: "popo", b7: "mei", b8: "wei", b9: "cats", b10: "mantou", b11: "popo", b12: "mei", b13: "wei", b14: "cats", b15: "mantou", b16: "popo",
     b18: "mei", b20: "popo", b22: "popo", b25: "mei", b27: "wei", b32: "popo", b37: "wm", b38: "wm", b39: "wm", b40: "wm", b41: "wm", b42: "wm", b43: "wm",
     c1: "cats", c2: "popo", c3: "mei", c4: "popo", c5: "wei", c6: "popo", c7: "wei", c9: "popo", c10: "cats", c11: "popo", c12: "mantou", c13: "popo", c15: "wm" };
+  if(window.FBCanon&&FBCanon.chapter)(FBCanon.chapter.phone||[]).forEach(function(n){TX[n.id]=n.who;});
   function feastOn(k) { try { return feasts().some(function (f) { return f.w === k; }); } catch (e) { return false; } }
   /* part C: [id, is it true now?, how often it may come back]. "y" once a year, "m" once a month; a function gives its own
      mark (the note it answers). It is kept as x:<id>.<mark>, so last year's line stays in the thread and this year's can come. */
@@ -2668,8 +2669,18 @@ html.light .ntl a,html.light .ntl button{background:rgba(0,0,0,.035)}
       var g = c.createGain(); g.gain.value = .9; g.connect(c.destination); try { VSND[V[2]](c, c.currentTime + .05, g); } catch (x) {} b.classList.add("on"); vnNow = { b: b, g: g, t: setTimeout(vnStop, V[1] * 1000 + 300) }; };
     return b;
   }
+  function winterPostPicture(n){
+    var b=el("div","bub pbub"),cv=document.createElement("canvas");cv.width=120;cv.height=160;cv.setAttribute("role","img");cv.setAttribute("aria-label",w("q_"+n.id));b.appendChild(cv);
+    var g=cv.getContext("2d");g.imageSmoothingEnabled=false;
+    if(n.picture==="arrival"){BG.street(g);R(g,"#78624e",0,118,120,42);bust(g,"mei",41,48,2,{});R(g,"#5c4638",86,110,25,30);R(g,"#ad8762",89,113,19,24);pet(g,"mantou",24,140,2,{});}
+    else if(n.picture==="ny"){R(g,"#8b9fb1",0,0,120,160);for(var i=0;i<6;i++)R(g,"#526673",i*21,46+i%3*9,20,114);R(g,"#e7d7bb",31,99,55,38);for(var i=0;i<4;i++)R(g,"#857564",37,105+i*5,41-i*3,2);}
+    else {BG.kitchen(g);if(n.picture==="chain"){for(var i=0;i<19;i++){var x=35+i%7*8,y=31+Math.floor(i/7)*13+(i%2)*2;R(g,i%2?"#eee2ca":"#a94d49",x,y,7,10);R(g,"#b8a086",x+2,y+2,3,6);}pet(g,"yuzu",63,127,2,{});}
+    else if(n.picture==="scarf"){R(g,"#6b4936",0,101,120,59);R(g,"#a94d49",26,82,68,19);R(g,"#d6a078",30,86,60,3);R(g,"#a94d49",65,101,21,37);R(g,"#d6a078",67,130,17,3);}
+    else{R(g,"#8b4141",0,96,120,64);R(g,"#ece3d2",27,83,67,25);for(var i=0;i<12;i++)R(g,"#819a49",34+i%6*9,87+Math.floor(i/6)*8,7,7);}}
+    b.appendChild(el("span","",esc(n.start)));return b;
+  }
   function letterBubs(k, t) { letters(k).forEach(function (x) { if (x.at) t.appendChild(el("div", "when", esc(stamp(new Date(x.at)))));
-    if (x.x) { t.appendChild(el("div", "bub", chips(w("q_" + x.x)))); return; }
+    if (x.x) { t.appendChild(el("div", "bub", chips(w("q_" + x.x)))); var n=window.FBCanon&&FBCanon.chapter&&(FBCanon.chapter.phone||[]).find(function(p){return p.id===x.x;});if(n&&n.picture)t.appendChild(winterPostPicture(n));return; }
     if (x.v) { t.appendChild(voiceBub(x.v)); return; }
     if (x.m) { var m = x.m, pp = PK[m.k]; t.appendChild(el("div", "bub", chips(w("e_" + m.k + "_s"))));
       if (pp) { var lk = el("a", "bub lcard", '<span class="li">' + appIcon(m.k) + '</span><span class="lt"><b>' + esc(pname(m.k)) + "</b><small>" + esc(pp[3][li()] || pp[3][0]) + '</small><em>' + esc(w("lkOpen")) + "</em></span>"); lk.href = "#store=" + m.k; lk.onclick = function (e) { e.preventDefault(); open("store"); storeApp(m.k); }; t.appendChild(lk); }
@@ -2773,7 +2784,9 @@ html.light .ntl a,html.light .ntl button{background:rgba(0,0,0,.035)}
     if (once || h < 7 || h >= 23) return;
     var now = Date.now(), since = now - (D.last || 0), n = D.n != null ? D.n : Object.keys(D.got).filter(function (k) { return D.got[k] > 0; }).length, next = null;
     var c = since >= 20 * 36e5 ? COND.filter(function (x) { try { return !(("x:" + x[0]) in D.got && x[2] === "y" && D.got["x:" + x[0]] > Date.now() - 300 * 864e5) && !(condKey(x) in D.got) && x[1](); } catch (e) { return false; } })[0] : null;   // (a line that came before marks were kept counts for a year)
-    if (c) next = condKey(c);
+    var winter=window.FBCanon&&FBCanon.phoneCandidates&&since>=(n<12?20:60)*36e5?FBCanon.phoneCandidates().find(function(p){return !("x:"+p.id in D.got);}):null;
+    if(winter)next="x:"+winter.id;
+    else if (c) next = condKey(c);
     else { if (since < (n < 12 ? 20 : 60) * 36e5) return; next = dripQ().rest.filter(function (x) { return !(x.split(",")[0] in D.got); })[0]; }
     if (!next) return;
     next.split(",").forEach(function (id) { D.got[id] = now; }); D.last = now; D.n = n + 1; put("ah_drip", JSON.stringify(D));

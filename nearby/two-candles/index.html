@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="fbt fbfit">
 <head>
-<meta charset="UTF-8" /><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=81e07c19cd"></script><link rel="stylesheet" href="/fbkit/fbb.css?v=e10ee1e3d0" data-fbb><script data-fbg src="/fbkit/fbg.js?v=d4f4513dbe" defer></script>
+<meta charset="UTF-8" /><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=ff3584ef8d"></script><link rel="stylesheet" href="/fbkit/fbb.css?v=e10ee1e3d0" data-fbb><script data-fbg src="/fbkit/fbg.js?v=d4f4513dbe" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Two Candles · Nearby</title>
 <meta name="description" content="A candlelit table for two people who live apart. Sit down together from anywhere, cook the same dinner step by step, raise a glass, and talk until the candles go out.">
@@ -69,6 +69,7 @@ main{max-width:760px;margin:0 auto;padding:4px 16px 120px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.fbsh-in.fbfit .fit-panel .panel:first-child{margin-top:0}html.fbsh-in.fbfit .fit-panel .seats{margin-top:0}
 </style>
+<script src="/nearby/coming_home_art.js?v=b3541ab322"></script>
 <link rel="manifest" href="/nearby/manifest.webmanifest" data-fbapp><meta name="apple-mobile-web-app-capable" content="yes" data-fbapp><meta name="mobile-web-app-capable" content="yes" data-fbapp><meta name="apple-mobile-web-app-title" content="Nearby" data-fbapp></head>
 <body>
 <header class="top fit-head">
@@ -472,6 +473,7 @@ html.fbsh-in.fbfit .fit-panel .panel:first-child{margin-top:0}html.fbsh-in.fbfit
     R(22, 62, 116, 4, "#fbf1de"); R(26, 66, 108, 14, "#e8dcc4"); R(26, 66, 108, 1, "#c8bca4"); R(30, 80, 3, 12, "#4a2a1a"); R(127, 80, 3, 12, "#4a2a1a");   // table and cloth
     // plates
     var d = DISH[S.d]; [44, 116].forEach(function (px, i) { R(px - 7, 60, 14, 3, "#fbfbf6"); R(px - 5, 59, 10, 1, "#fbfbf6"); if (d && (S.s > 0 || i === 0)) R(px - 4, 58, 8, 2, d.c); });
+    if(window.FBWinterArt) FBWinterArt.table(g);
     // glasses: they meet in the middle when someone clinks
     var cp = clinkAt ? Math.min(1, (Date.now() - clinkAt) / 450) : 0, back = clinkAt ? Math.max(0, (Date.now() - clinkAt - 700) / 500) : 0, k = Math.max(0, Math.min(1, cp - back));
     [[60, 1], [100, -1]].forEach(function (gl) { var gx = gl[0] + gl[1] * k * 15; R(gx - 2, 52, 4, 5, "rgba(255,255,255,.35)"); R(gx - 2, 54, 4, 3, "#9a2a3a"); R(gx, 57, 1, 4, "rgba(255,255,255,.5)"); R(gx - 2, 61, 5, 1, "rgba(255,255,255,.5)"); });
@@ -559,5 +561,8 @@ html.fbsh-in.fbfit .fit-panel .panel:first-child{margin-top:0}html.fbsh-in.fbfit
     $("reserve").onclick = function () { ME.name = $("myName").value.trim().slice(0, 20); if (!ME.name) { $("myName").focus(); return; } ls("fb_nick", ME.name); sit(inv); }; }); }
 })();
 </script>
+<script defer src="/nearby/coming_home_app.js?v=d9fb2129f6"></script>
+<script defer src="/nearby/coming_home_sound.js?v=1242d36a9c"></script>
+<script defer src="/nearby/coming_home_moments.js?v=2c0b0bdd36"></script>
 </body>
 </html>

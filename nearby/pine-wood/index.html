@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="fbt">
 <head>
-<meta charset="UTF-8" /><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=81e07c19cd"></script><link rel="stylesheet" href="/fbkit/fbb.css?v=e10ee1e3d0" data-fbb><script data-fbg src="/fbkit/fbg.js?v=d4f4513dbe" defer></script>
+<meta charset="UTF-8" /><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=ff3584ef8d"></script><link rel="stylesheet" href="/fbkit/fbb.css?v=e10ee1e3d0" data-fbb><script data-fbg src="/fbkit/fbg.js?v=d4f4513dbe" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Pine Wood · Nearby</title>
 <meta name="description" content="A slow walk under the pines to the cabin. Stone lanterns, mist, fireflies, and sometimes a cat on the path.">
@@ -246,6 +246,7 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;im
     if (mate) { var mxs = Math.round(W / 2 + (mate.x - camX)); if (mxs > -10 && mxs < W + 10) walker(mxs, GY, mate.f, mate.m, time * 6.5, MATE_LOOK[0], MATE_LOOK[1], MATE_LOOK[2], MATE_LOOK[3], MATE_LOOK[4], MATE_LOOK); else { ctx.fillStyle = "#f0c34a"; var ex = mxs < 0 ? 3 : W - 5; ctx.fillRect(ex, GY + 6, 2, 2); } }
     var asleep = WD.phase() === "night";
     drawMeet(asleep);
+    if(window.FBComingHome) FBComingHome.forest(ctx,W,GY);
     pals.forEach(function (a) { if (WD.drawPet) pet(a.k, Math.round(W / 2 + a.x), GY, { flip: me.face < 0, step: me.moving ? Math.floor(a.step) : 0, asleep: asleep && !me.moving }); });
     if (done) sitter(Math.floor(W / 2), GY); else walker(Math.floor(W / 2), GY, me.face, me.moving, me.frame, MY_LOOK[0], MY_LOOK[1], MY_LOOK[2], MY_LOOK[3], MY_LOOK[4], MY_LOOK, yawnT > 0);
     if (trailHere() === "hollow") { ctx.fillStyle = "rgba(6,16,12,.22)"; ctx.fillRect(0, 0, W, H); }
@@ -430,5 +431,8 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;im
 })();
 </script>
 <script src="/nearby/wildlife.js?v=a5dd35e945"></script><script>/* birds and fish, on their own layer */ window.FBWild && FBWild({ birds: { kind: "flit", band: [.12, .45] } });</script>
+<script defer src="/nearby/coming_home.js?v=da39a9ca89"></script>
+<script defer src="/nearby/coming_home_sound.js?v=1242d36a9c"></script>
+<script defer src="/nearby/coming_home_moments.js?v=2c0b0bdd36"></script>
 </body>
 </html>

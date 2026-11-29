@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="fbt">
 <head>
-<meta charset="UTF-8" /><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=81e07c19cd"></script><link rel="stylesheet" href="/fbkit/fbb.css?v=e10ee1e3d0" data-fbb><script data-fbg src="/fbkit/fbg.js?v=d4f4513dbe" defer></script>
+<meta charset="UTF-8" /><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=ff3584ef8d"></script><link rel="stylesheet" href="/fbkit/fbb.css?v=e10ee1e3d0" data-fbb><script data-fbg src="/fbkit/fbg.js?v=d4f4513dbe" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Say Hello · Nearby</title>
 <meta name="description" content="Popo's box of postcards: sixty years of cards from Hong Kong, New York and everywhere the family went. Read them, then write one of your own.">
@@ -71,6 +71,7 @@ main{max-width:620px;margin:0 auto;padding:10px 16px 60px}
 .foot a{color:var(--a)}
 @media (prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
+<script src="/nearby/coming_home_art.js?v=b3541ab322"></script>
 <link rel="manifest" href="/nearby/manifest.webmanifest" data-fbapp><meta name="apple-mobile-web-app-capable" content="yes" data-fbapp><meta name="mobile-web-app-capable" content="yes" data-fbapp><meta name="apple-mobile-web-app-title" content="Nearby" data-fbapp></head>
 <body>
 <header class="top"><span class="sign" data-t="title">SAY HELLO</span></header>
@@ -409,9 +410,10 @@ window.PCScenes = (function () {
       p.r(10, 70, 18, 1, "#2a2a30"); ell(p, 12, 76, 5, 5, "#2a2a30"); ell(p, 12, 76, 4, 4, "#a8a29a"); ell(p, 26, 76, 5, 5, "#2a2a30"); ell(p, 26, 76, 4, 4, "#a8a29a"); p.r(12, 72, 14, 1, "#2a6a4a"); p.r(18, 68, 2, 8, "#2a6a4a"); p.r(10, 68, 4, 1, "#2a2a30");
     }
   };
+  S.winterhome = function(p){ if(window.FBWinterArt) FBWinterArt.postcard(p); else S.tea(p,function(){return .5;}); };
   function draw(cv, scene, seed) { var g = cv.getContext("2d"); cv.width = W; cv.height = H; g.imageSmoothingEnabled = false; (S[scene] || S.hutong)(mk(g), rng(scene + (seed || ""))); }
   return { W: W, H: H, LIST: Object.keys(S), draw: draw,
-    ICON: { table: "🍲", bench: "🪑", walk: "🐕", door: "🚪", picnic: "🧺", stars: "✨", postbox: "📮", tea: "☕", hutong: "🏮", sky: "☁️", peak: "⛰️", sea: "🌊", train: "🚃", bowl: "🍵", bar: "🍸", night: "🌙", ferry: "⛴️", dpd: "🍜", castell: "🤸", rose: "🌹", stoop: "🚕", bridge: "🌉", skate: "⛸️", yard: "🍂" },
+    ICON: { winterhome: "✉", table: "🍲", bench: "🪑", walk: "🐕", door: "🚪", picnic: "🧺", stars: "✨", postbox: "📮", tea: "☕", hutong: "🏮", sky: "☁️", peak: "⛰️", sea: "🌊", train: "🚃", bowl: "🍵", bar: "🍸", night: "🌙", ferry: "⛴️", dpd: "🍜", castell: "🤸", rose: "🌹", stoop: "🚕", bridge: "🌉", skate: "⛸️", yard: "🍂" },
     STAMPS: { cat: ["🐈", "#c8402a"], cocktail: ["🍸", "#2c6a8a"], train: ["🚃", "#3a7a4a"], peak: ["🏔️", "#5a5a9a"], cloud: ["☁️", "#4a8ac8"], bowl: ["🍵", "#a8782a"], record: ["💿", "#6a2a5a"], book: ["📖", "#8a4a24"], lantern: ["🏮", "#b3261e"], junk: ["⛵", "#1e5a6a"], dimsum: ["🥟", "#6a7a3a"], santjordi: ["🌹", "#a8202e"], drac: ["🦎", "#2a6a8a"], taxi: ["🚕", "#2a2a3a"], bridge: ["🌉", "#3a4a6a"], tower: ["🏯", "#9a2a1e"], kite: ["🪁", "#2c7a9a"] },
     /* each stamp's drawing (24×24, cream on the stamp's colour; "C" is that colour): the app frames it with perforations, the town and the Wall draw it as is */
     GLYPH: {

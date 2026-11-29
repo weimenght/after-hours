@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=81e07c19cd"></script>
+  <meta charset="UTF-8"><meta name="referrer" content="same-origin" data-fbr><script data-fbl data-mode="full" src="/fbkit/fb.js?v=ff3584ef8d"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="page-title">WEI MENG — After hours: small things, made for the people between us</title>
   <meta name="description" content="What Wei Meng makes after work: Little Things, Nearby, Home Ground, Handoff and Vocab. Small, free things built on one idea: people aren't the means, people are the point.">
@@ -245,6 +245,7 @@
       .skyline .lit, .skyline .deco, .skyline .beacon, .skyline .wg { animation:none; }
       .shot { transition:none; }
     }
+    .quiet-ending { margin-top:clamp(44px,7vw,84px); padding-bottom:clamp(36px,6vw,64px); text-align:center; } .quiet-ending p { max-width:32ch; margin:0 auto; font-size:clamp(1.35rem,2.7vw,1.9rem); line-height:1.35; color:var(--lamp); }
 
     /* ===== Nov 6: quieter (the owner: fun, elegant, show don't tell, no information dump) ===== */
     .lede, .note-line, .dayd, .tags { display:none; }
@@ -304,7 +305,6 @@
     .sec h2.sky-h { font-family:'Special Elite','Songti SC','STSong','Noto Serif SC','Space Mono',monospace; font-weight:400; letter-spacing:0; font-size:clamp(1.3rem,2.7vw,1.95rem); line-height:1.4; max-width:36ch; text-wrap:pretty; transform:rotate(-.4deg); transform-origin:0 50%; }   /* Nov 13, the owner: the old typewriter face, like an old printed text, with room and size */
     .works .sky { margin-top:clamp(28px,5vw,56px); }
     .wk-note { font:12px/1.4 'Space Mono', monospace; color:var(--mut); }
-    .quiet-ending { margin-top:clamp(44px,7vw,84px); padding-bottom:clamp(36px,6vw,64px); text-align:center; } .quiet-ending p { max-width:32ch; margin:0 auto; font-size:clamp(1.35rem,2.7vw,1.9rem); line-height:1.35; color:var(--lamp); }
 </style>
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><style id="fb-dark">
 :root{color-scheme:light dark}
@@ -339,7 +339,7 @@ img{filter:none}
         <svg viewBox="0 0 24 24" class="markg" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="2"/><rect x="13.2" y="13.2" width="6" height="6" rx="1.2" fill="#F2A33A"/></svg>
         <em>after-hours</em>
       </a>
-      <div class="top-r"><a class="ah-try" href="/app/" id="ah-app"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="6" width="2.6" height="2.6" rx=".6" fill="currentColor"/><rect x="12.4" y="6" width="2.6" height="2.6" rx=".6" fill="currentColor"/><rect x="9" y="9.6" width="2.6" height="2.6" rx=".6" fill="currentColor"/><rect x="12.4" y="9.6" width="2.6" height="2.6" rx=".6" fill="#F2A33A"/><path d="M10.5 18.3h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="ah-try-l">Try the after-hours phone</span><span class="ah-try-s">Try it</span></a>
+      <div class="top-r"><a class="ah-try" href="/app/" id="ah-app"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9" y="6" width="2.6" height="2.6" rx=".6" fill="currentColor"/><rect x="12.4" y="6" width="2.6" height="2.6" rx=".6" fill="currentColor"/><rect x="9" y="9.6" width="2.6" height="2.6" rx=".6" fill="currentColor"/><rect x="12.4" y="9.6" width="2.6" height="2.6" rx=".6" fill="#F2A33A"/><path d="M10.5 18.3h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="ah-try-l">Open the phone</span><span class="ah-try-s">Open</span></a>
         <a class="back" href="https://www.wei-meng.org/portfolio/"><span data-i18n="backHome">Portfolio</span> <span aria-hidden="true">→</span></a>
         <button type="button" class="lang" onclick="cycleLanguage()" aria-label="Switch language"><span id="lang-btn-label">EN</span></button>
       </div>
@@ -393,7 +393,6 @@ img{filter:none}
     (function () {
       var T = {
  "en": {
-  "quietEnd": "If someone came to mind, make a little time for them today.",
   "pageTitle": "After hours: small things, made for the people between us",
   "headerSubtitle": "After hours",
   "backHome": "Portfolio",
@@ -626,6 +625,7 @@ img{filter:none}
   "wkNote": "On a phone it's a home screen; on a computer, a desktop.",
   "nbDoorK": "Nearby",
   "nbDoorGo": "Come in, the six live here",
+  "quietEnd": "If someone came to mind, make a little time for them today.",
   "csName": "Counting Sleeps",
   "gbName": "What Grows Between Us",
   "slName": "Still Today",
@@ -653,7 +653,6 @@ img{filter:none}
   "stName": "Nearby Station"
  },
  "zh": {
-  "quietEnd": "如果刚才想起了谁，今天就留一点时间给那个人吧。",
   "pageTitle": "下班以后：为人与人之间做的小东西",
   "headerSubtitle": "下班以后",
   "backHome": "作品集",
@@ -886,6 +885,7 @@ img{filter:none}
   "wkNote": "在手机上是一个主屏幕，在电脑上是一张桌面。",
   "nbDoorK": "近邻",
   "nbDoorGo": "进来坐，他们六个住这儿",
+  "quietEnd": "如果刚才想起了谁，今天就留一点时间给那个人吧。",
   "csName": "还有几觉",
   "gbName": "我们之间长的花",
   "slName": "今天还没完",
@@ -913,7 +913,6 @@ img{filter:none}
   "stName": "近邻站"
  },
  "es": {
-  "quietEnd": "Si has pensado en alguien, dedícale un rato hoy.",
   "pageTitle": "Fuera de horario: cosas pequeñas para lo que hay entre las personas",
   "headerSubtitle": "Fuera de horario",
   "backHome": "Portafolio",
@@ -1146,6 +1145,7 @@ img{filter:none}
   "wkMx": "O míralas en un terminal antiguo: MEMEX-68",
   "wkGo": "Ver todas las obras",
   "wkNote": "En el móvil es una pantalla de inicio; en el ordenador, un escritorio.",
+  "quietEnd": "Si has pensado en alguien, dedícale un rato hoy.",
   "csName": "Cuántas Noches",
   "gbName": "Lo que Crece Entre Nosotros",
   "slName": "Aún es Hoy",
@@ -1172,7 +1172,6 @@ img{filter:none}
   "wwName": "Camina Conmigo",
   "stName": "Estación Cerca"
  }, "zh-Hant": {
-  "quietEnd": "如果剛才想起了誰，今天就留一點時間給那個人吧。",
   "pageTitle": "下班以後：為人與人之間做的小東西",
   "headerSubtitle": "下班以後",
   "backHome": "作品集",
@@ -1405,6 +1404,7 @@ img{filter:none}
   "wkNote": "在手機上是一個主螢幕，在電腦上是一張桌面。",
   "nbDoorK": "近鄰",
   "nbDoorGo": "進來坐，他們六個住這兒",
+  "quietEnd": "如果剛才想起了誰，今天就留一點時間給那個人吧。",
   "csName": "還有幾覺",
   "gbName": "我們之間長的花",
   "slName": "今天還沒完",
@@ -1431,7 +1431,6 @@ img{filter:none}
   "wwName": "一起走走",
   "stName": "近鄰站"
  }, "ca": {
-  "quietEnd": "Si has pensat en algú, dedica-li una estona avui.",
   "pageTitle": "Fora d'hores: coses petites per al que hi ha entre les persones",
   "headerSubtitle": "Fora d'hores",
   "backHome": "Portafoli",
@@ -1664,6 +1663,7 @@ img{filter:none}
   "wkMx": "O mira-les en un terminal antic: MEMEX-68",
   "wkGo": "Veure totes les obres",
   "wkNote": "Al mòbil és una pantalla d'inici; a l'ordinador, un escriptori.",
+  "quietEnd": "Si has pensat en algú, dedica-li una estona avui.",
   "csName": "Quantes Nits",
   "gbName": "El que Creix Entre Nosaltres",
   "slName": "Encara és Avui",
@@ -1786,13 +1786,12 @@ img{filter:none}
   })();
   </script>
 <style>.top-r .back{display:none}
-.ah-try{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 13px;border-radius:999px;background:#F2A33A;color:#1A1420;font:600 13.5px/1 'Space Mono',ui-monospace,monospace;letter-spacing:.01em;text-decoration:none;box-shadow:0 0 0 0 rgba(242,163,58,.45);transition:transform .2s,box-shadow .3s,background .2s;animation:ahTry 3.2s ease-in-out 1.2s 2}
+.ah-try{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:#F2A33A;color:#1A1420;font:600 13.5px/1 'Space Mono',ui-monospace,monospace;letter-spacing:.01em;text-decoration:none;box-shadow:0 0 0 0 rgba(242,163,58,.45);transition:transform .2s,box-shadow .3s,background .2s}
 .ah-try:hover{background:#F6B65B;transform:translateY(-1px);box-shadow:0 6px 20px -6px rgba(242,163,58,.7)}
 .ah-try:focus-visible{outline:2px solid #F6B65B;outline-offset:3px}
 .ah-try svg{flex:none}.ah-try-s{display:none}
-@keyframes ahTry{0%,100%{box-shadow:0 0 0 0 rgba(242,163,58,0)}40%{box-shadow:0 0 0 8px rgba(242,163,58,.18)}}
-@media(max-width:560px){.ah-try-l{display:none}.ah-try-s{display:inline}.ah-try{padding:0 14px 0 11px;height:36px}}
+@media(max-width:560px){.ah-try-l{display:none}.ah-try-s{display:inline}.ah-try{padding:0 14px 0 11px;height:44px}}
 @media(max-width:400px){.ah-try{gap:6px;padding:0 12px 0 10px}}
-@media(max-width:330px){.ah-try-s{display:none}.ah-try{width:36px;padding:0;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.ah-try{animation:none;transition:none}}</style><script>(function(){var W={en:["Try the after-hours phone","Try it"],zh:["试试 after-hours 手机","试试"],"zh-Hant":["試試 after-hours 手機","試試"],es:["Prueba el teléfono after-hours","Pruébalo"],ca:["Prova el telèfon after-hours","Prova-ho"]};function p(){var a=document.getElementById("ah-app");if(!a)return;var l=document.documentElement.lang||"en",w=W[l]||W[l.slice(0,2)]||W.en;a.querySelector(".ah-try-l").textContent=w[0];a.querySelector(".ah-try-s").textContent=w[1];a.setAttribute("aria-label",w[0])}p();new MutationObserver(p).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script></body>
+@media(max-width:330px){.ah-try-s{display:none}.ah-try{width:44px;padding:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.ah-try{animation:none;transition:none}}</style><script>(function(){var W={en:["Open the phone","Open"],zh:["打开手机","打开"],"zh-Hant":["打開手機","打開"],es:["Abre el teléfono","Abrir"],ca:["Obre el telèfon","Obrir"]};function p(){var a=document.getElementById("ah-app");if(!a)return;var l=document.documentElement.lang||"en",w=W[l]||(l==="zh-TW"||l==="zh-HK"?W["zh-Hant"]:W[l.slice(0,2)])||W.en;a.querySelector(".ah-try-l").textContent=w[0];a.querySelector(".ah-try-s").textContent=w[1];a.setAttribute("aria-label",w[0])}p();new MutationObserver(p).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]})})()</script></body>
 </html>
