@@ -302,7 +302,7 @@
     .sec h2.sky-h { font-family:'Special Elite','Songti SC','STSong','Noto Serif SC','Space Mono',monospace; font-weight:400; letter-spacing:0; font-size:clamp(1.3rem,2.7vw,1.95rem); line-height:1.4; max-width:36ch; text-wrap:pretty; transform:rotate(-.4deg); transform-origin:0 50%; }   /* Nov 13, the owner: the old typewriter face, like an old printed text, with room and size */
     .works .sky { margin-top:clamp(28px,5vw,56px); }
     .wk-note { font:12px/1.4 'Space Mono', monospace; color:var(--mut); }
-.closing-copy{max-width:40rem;color:var(--muted);line-height:1.8}.closing-copy p{margin:0 0 14px}.closing-accent{color:var(--lamp);font-style:italic}.closing-ai{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}.closing-ai h3{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--cream);margin:0 0 12px}.farewell{text-align:center;padding-bottom:clamp(64px,10vw,120px)}.farewell h2{max-width:22ch;margin:14px auto 0}.farewell .closing-copy{margin:20px auto}.farewell .closing-accent{font-size:clamp(1.6rem,3.5vw,2.5rem);margin:24px auto}.farewell svg{display:block;margin:32px auto 12px;max-width:100%;height:auto}.farewell-sign{font-size:1.6rem;margin:0 0 8px}html:lang(zh) .closing-accent,html:lang(zh-Hant) .closing-accent{font-style:normal}
+.quiet-ending { margin-top:clamp(44px,7vw,84px); padding-bottom:clamp(36px,6vw,64px); text-align:center; } .quiet-ending p { max-width:32ch; margin:0 auto; font-size:clamp(1.35rem,2.7vw,1.9rem); line-height:1.35; color:var(--lamp); }
 </style>
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)"><style id="fb-dark">
 :root{color-scheme:light dark}
@@ -381,13 +381,11 @@ img{filter:none}
         <a class="nb-pop" id="nb-pop" style="--nbx:4.90%;--nby:33.54%" href="/nearby/"><span data-i18n="nbDoorK">Nearby</span> · <span data-i18n="nbDoorGo">Come in, the six live here</span> ↗</a>
         <a class="dd-pop" id="dd-pop" style="--ddx:5.14%;--ddy:35.44%" href="https://www.freebuilder.net/" target="_blank" rel="noopener noreferrer"><span data-i18n="dayK">By day</span> · <span data-i18n="dayGo">Visit FREE//BUILDER</span> ↗</a>
       </figure>
-      <p class="closing-copy" data-i18n="townIntro">Nearby is home to six familiar faces. Their ordinary lives run through many of these little things.</p>
       <div class="acts works-go reveal"><a class="go" href="/app/#store"><span data-i18n="wkGo">See all the works</span> →</a><span class="wk-note" data-i18n="wkNote">On a phone it's a home screen; on a computer, a desktop.</span></div>
     </section>
 
-    <section class="sec wrap closing" aria-labelledby="remain-h"><div class="head reveal"><p class="eyebrow" data-i18n="remainK">What remains</p><h2 class="dh" id="remain-h" data-i18n="remainH">The things that happen afterwards.</h2></div><div class="closing-copy reveal"><p data-i18n="remain1">A second cup of coffee, made without asking.</p><p data-i18n="remain2">A friend who stayed a little longer than planned.</p><p data-i18n="remain3">A book that found its way into someone else’s home.</p><p data-i18n="remain4">Two people, seven hours apart, sharing an ordinary moment.</p><p class="closing-accent" data-i18n="remainEnd">None of these things needs to be recorded here. That is what I hope these little things make possible.</p></div><div class="closing-copy closing-ai reveal"><h3 class="dh" data-i18n="aiH">What I hope technology can become</h3><p data-i18n="aiD">AI helps me make things I couldn’t have made alone. But what happens afterwards — the conversation, the meal, the friendship, the love — belongs entirely to us.</p></div></section>
-    <section class="sec wrap farewell" aria-labelledby="bye-h"><p class="eyebrow" data-i18n="byeK">One last thing</p><h2 class="dh" id="bye-h" data-i18n="byeH">Somewhere, someone is glad you exist.</h2><p class="closing-copy" data-i18n="byeD">Perhaps they’re in the next room. Perhaps you haven’t spoken for a while. Perhaps their day is only just beginning.</p><p class="dh closing-accent" data-i18n="byeEnd">Go and spend a little of today with them.</p><svg viewBox="0 0 240 105" width="240" aria-hidden="true"><defs><radialGradient id="farewell-glow"><stop stop-color="#F6B65B" stop-opacity=".28"/><stop offset="1" stop-color="#F6B65B" stop-opacity="0"/></radialGradient></defs><ellipse cx="120" cy="54" rx="100" ry="51" fill="url(#farewell-glow)"/><rect x="95" y="12" width="50" height="78" rx="3" fill="#F6B65B"/><g fill="#583723"><circle cx="108" cy="53" r="6"/><path d="M97 89V72Q108 53 119 72V89Z"/><circle cx="132" cy="57" r="6"/><path d="M121 89V75Q132 57 143 75V89Z"/></g><path d="M120 12V90M95 38H145" stroke="#8B5834" stroke-width="2"/><path d="M89 91H151" stroke="#F4ECDD" stroke-opacity=".4" stroke-width="3"/></svg><p class="dh farewell-sign" data-i18n="byeSig">Until next time.</p><p class="eyebrow">— Wei Meng</p></section>
-</main>
+    <div class="wrap quiet-ending"><p class="dh" data-i18n="quietEnd">If someone came to mind, make a little time for them today.</p></div>
+  </main>
 
   <footer class="fbf" data-fbf-root><div class="fbf-in"><div class="fbf-row"><span class="fbf-own"><a class="fbf-lg fbf-ahl fbf-ahw" href="/" aria-label="after-hours"><svg class="fb-mk" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="2"/><rect x="13.2" y="13.2" width="6" height="6" rx="1.2" fill="#F2A33A"/></svg><em>after-hours</em></a><span class="fbf-cy"><svg class="fbf-c" viewBox="0 0 24 24" role="img" aria-label="©"><circle cx="12" cy="12" r="9.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.3 9.4a4.3 4.3 0 1 0 0 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="current-year">2026</span></span></span><nav aria-label="Footer"><span class="fbf-dot" aria-hidden="true">·</span><a href="/privacy/" data-fbf="privacy">Your privacy</a><span class="fbf-dot" aria-hidden="true">·</span><span data-fbf="made">Made with <a href="https://www.freebuilder.net/notes/ai-use/" class="fbf-ai fbf-ico" aria-label="AI" title="AI" data-fb-emoji><svg viewBox="0 0 24 24" aria-hidden="true"><path class="r-st" d="M12 7.2V4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle class="r-ant" cx="12" cy="3.4" r="1.6" fill="currentColor"/><rect x="4.6" y="7.4" width="14.8" height="12" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><g class="r-eyes"><circle cx="9.4" cy="12.8" r="1.55" fill="currentColor"/><circle cx="14.6" cy="12.8" r="1.55" fill="currentColor"/></g><path d="M10 16.4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3 12.2v2.6M21 12.2v2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a> &amp; <a href="/" class="fbf-heart fbf-ico" aria-label="♥ after hours" title="♥" data-fb-emoji><svg viewBox="0 0 24 24" aria-hidden="true"><path class="h-b" d="M12 20.4s-7.8-4.7-7.8-10.3A4.4 4.4 0 0 1 12 7.5a4.4 4.4 0 0 1 7.8 2.6c0 5.6-7.8 10.3-7.8 10.3z" fill="currentColor"/><path class="h-s" d="M7.6 9.6a2.2 2.2 0 0 1 2.1-1.7" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round"/></svg></a></span></nav></div></div></footer>
 
@@ -652,21 +650,7 @@ img{filter:none}
   "apName": "Ask Popo",
   "wwName": "Walk With",
   "stName": "Nearby Station",
-  "remainK": "What remains",
-  "remainH": "The things that happen afterwards.",
-  "remain1": "A second cup of coffee, made without asking.",
-  "remain2": "A friend who stayed a little longer than planned.",
-  "remain3": "A book that found its way into someone else’s home.",
-  "remain4": "Two people, seven hours apart, sharing an ordinary moment.",
-  "remainEnd": "None of these things needs to be recorded here. That is what I hope these little things make possible.",
-  "aiH": "What I hope technology can become",
-  "aiD": "AI helps me make things I couldn’t have made alone. But what happens afterwards — the conversation, the meal, the friendship, the love — belongs entirely to us.",
-  "byeK": "One last thing",
-  "byeH": "Somewhere, someone is glad you exist.",
-  "byeD": "Perhaps they’re in the next room. Perhaps you haven’t spoken for a while. Perhaps their day is only just beginning.",
-  "byeEnd": "Go and spend a little of today with them.",
-  "byeSig": "Until next time.",
-  "townIntro": "Nearby is home to six familiar faces. Their ordinary lives run through many of these little things."
+  "quietEnd": "If someone came to mind, make a little time for them today."
  },
  "zh": {
   "pageTitle": "下班以后：为人与人之间做的小东西",
@@ -926,21 +910,7 @@ img{filter:none}
   "apName": "问婆婆",
   "wwName": "一起走走",
   "stName": "近邻站",
-  "remainK": "留下来的",
-  "remainH": "那些后来发生的小事。",
-  "remain1": "不用开口，就有人多泡了一杯咖啡。",
-  "remain2": "朋友比原计划多坐了一会儿。",
-  "remain3": "一本书到了另一个人的家里。",
-  "remain4": "相隔七个小时的两个人，共享一个平常的时刻。",
-  "remainEnd": "这些事都不必在这里留下记录。这就是我希望这些小东西能带来的。",
-  "aiH": "我希望技术成为的样子",
-  "aiD": "AI 帮我做出了独自做不到的东西。但之后的谈话、饭菜、友情和爱，都属于我们自己。",
-  "byeK": "最后一件事",
-  "byeH": "在某个地方，有人因为你的存在而高兴。",
-  "byeD": "也许就在隔壁房间。也许你们很久没说话了。也许对方的一天才刚开始。",
-  "byeEnd": "去和那个人一起度过今天的一小段时光吧。",
-  "byeSig": "下次见。",
-  "townIntro": "Nearby 住着六位熟悉的伙伴。他们的日常贯穿了许多这些小作品。"
+  "quietEnd": "如果刚才想起了谁，今天就留一点时间给那个人吧。"
  },
  "es": {
   "pageTitle": "Fuera de horario: cosas pequeñas para lo que hay entre las personas",
@@ -1200,21 +1170,7 @@ img{filter:none}
   "apName": "Pregúntale a Popo",
   "wwName": "Camina Conmigo",
   "stName": "Estación Cerca",
-  "remainK": "Lo que queda",
-  "remainH": "Las cosas que pasan después.",
-  "remain1": "Una segunda taza de café, sin pedirla.",
-  "remain2": "Un amigo que se quedó un poco más de lo previsto.",
-  "remain3": "Un libro que llegó a casa de otra persona.",
-  "remain4": "Dos personas, a siete horas de distancia, compartiendo un momento cotidiano.",
-  "remainEnd": "Nada de esto necesita quedar registrado aquí. Es lo que espero que estas pequeñas cosas hagan posible.",
-  "aiH": "Lo que espero de la tecnología",
-  "aiD": "La IA me ayuda a crear cosas que no habría podido hacer solo. Pero lo que viene después — la conversación, la comida, la amistad, el amor — nos pertenece por completo.",
-  "byeK": "Una última cosa",
-  "byeH": "En algún lugar, alguien se alegra de que existas.",
-  "byeD": "Quizá esté en la habitación de al lado. Quizá llevéis tiempo sin hablar. Quizá su día apenas esté empezando.",
-  "byeEnd": "Ve a compartir un ratito de hoy con esa persona.",
-  "byeSig": "Hasta la próxima.",
-  "townIntro": "En Nearby viven seis caras conocidas. Su vida cotidiana recorre muchas de estas pequeñas cosas."
+  "quietEnd": "Si has pensado en alguien, dedícale un rato hoy."
  },
  "zh-Hant": {
   "pageTitle": "下班以後：為人與人之間做的小東西",
@@ -1474,21 +1430,7 @@ img{filter:none}
   "apName": "問婆婆",
   "wwName": "一起走走",
   "stName": "近鄰站",
-  "remainK": "留下來的",
-  "remainH": "那些後來發生的小事。",
-  "remain1": "不用開口，就有人多泡了一杯咖啡。",
-  "remain2": "朋友比原計劃多坐了一會兒。",
-  "remain3": "一本書到了另一個人的家裡。",
-  "remain4": "相隔七個小時的兩個人，共享一個平常的時刻。",
-  "remainEnd": "這些事都不必在這裡留下記錄。這就是我希望這些小東西能帶來的。",
-  "aiH": "我希望科技成為的樣子",
-  "aiD": "AI 幫我做出了獨自做不到的東西。但之後的談話、飯菜、友情和愛，都屬於我們自己。",
-  "byeK": "最後一件事",
-  "byeH": "在某個地方，有人因為你的存在而高興。",
-  "byeD": "也許就在隔壁房間。也許你們很久沒說話了。也許對方的一天才剛開始。",
-  "byeEnd": "去和那個人一起度過今天的一小段時光吧。",
-  "byeSig": "下次見。",
-  "townIntro": "Nearby 住著六位熟悉的伙伴。他們的日常貫穿了許多這些小作品。"
+  "quietEnd": "如果剛才想起了誰，今天就留一點時間給那個人吧。"
  },
  "ca": {
   "pageTitle": "Fora d'hores: coses petites per al que hi ha entre les persones",
@@ -1748,21 +1690,7 @@ img{filter:none}
   "apName": "Pregunta-li a la Popo",
   "wwName": "Camina amb Mi",
   "stName": "Estació A Prop",
-  "remainK": "El que queda",
-  "remainH": "Les coses que passen després.",
-  "remain1": "Una segona tassa de cafè, sense demanar-la.",
-  "remain2": "Un amic que es va quedar una mica més del previst.",
-  "remain3": "Un llibre que va arribar a casa d’una altra persona.",
-  "remain4": "Dues persones, a set hores de distància, compartint un moment quotidià.",
-  "remainEnd": "Res d’això no cal que quedi registrat aquí. És el que espero que aquestes petites coses facin possible.",
-  "aiH": "El que espero de la tecnologia",
-  "aiD": "La IA m’ajuda a crear coses que no hauria pogut fer sol. Però el que ve després — la conversa, el menjar, l’amistat, l’amor — ens pertany del tot.",
-  "byeK": "Una última cosa",
-  "byeH": "En algun lloc, algú s’alegra que existeixis.",
-  "byeD": "Potser és a l’habitació del costat. Potser fa temps que no parleu. Potser el seu dia tot just comença.",
-  "byeEnd": "Ves a compartir una estona d’avui amb aquesta persona.",
-  "byeSig": "Fins a la propera.",
-  "townIntro": "A A Prop hi viuen sis cares conegudes. La seva vida quotidiana recorre moltes d’aquestes petites coses."
+  "quietEnd": "Si has pensat en algú, dedica-li una estona avui."
  }
 };
       var langs = ['en', 'zh', 'zh-Hant', 'es', 'ca'], labels = { en: 'EN', zh: '中文', es: 'ES', "zh-Hant": "繁中", "ca": "CA" }, cur = 'en';
