@@ -370,6 +370,7 @@ html.nb-skin .sheet .item>div { overflow-wrap:anywhere; }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/fbkit/culture.js"></script>
 <script>
 /* Josep's Books — a four-room book house next to Next Door.
    Data: Supabase (public shelves via REST; everything personal through functions that take this device's private key).
@@ -601,7 +602,6 @@ html.nb-skin .sheet .item>div { overflow-wrap:anywhere; }
   var LEAK = /(\+?\d[\d\s\-().]{6,}\d)|([^\s@]+@[^\s@]+\.[a-z]{2,})/i;
 
   /* bringing a book */
-  var bookLookupCache = new Map(), lastBookLookup = 0;
   function tuckForm(room, keep) {
     touched = true; room = room || "parlor"; keep = keep || {};
     var color = keep.color || PALETTE[Math.floor(Math.random() * PALETTE.length)], cover = keep.cover || "", year = keep.year || "";
@@ -629,23 +629,11 @@ html.nb-skin .sheet .item>div { overflow-wrap:anywhere; }
     $("#find", s).onclick = async function () {
       var q = $("#bq", s).value.trim(), fd = $("#fd", s), button = this;
       if (q.length < 2) return bad($("#bq", s));
-      var serial = ++lookupSerial, now = Date.now();
-      if (now - lastBookLookup < 1100) return;
-      lastBookLookup = now;
-      var isbn = q.replace(/[\s-]/g, ""), params = new URLSearchParams({limit:"6", fields:"key,title,author_name,first_publish_year,cover_i"});
-      params.set("q", /^(?:\d{13}|\d{9}[\dXx])$/.test(isbn) ? "isbn:" + isbn.toUpperCase() : q);
+      var serial = ++lookupSerial;
       button.disabled = true; fd.textContent = "…"; fd.onclick = null;
-      var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 10000);
       try {
-        var url = "https://openlibrary.org/search.json?" + params.toString(), docs = bookLookupCache.get(url);
-        if (!docs) {
-          var response = await fetch(url, {credentials:"omit", referrerPolicy:"no-referrer", signal:controller.signal});
-          if (!response.ok) throw new Error("lookup");
-          var j = await response.json();
-          docs = (Array.isArray(j.docs) ? j.docs : []).filter(function (d) { return d && typeof d.title === "string" && d.title.trim(); }).slice(0,6);
-          if (bookLookupCache.size >= 20) bookLookupCache.delete(bookLookupCache.keys().next().value);
-          bookLookupCache.set(url, docs);
-        }
+        if (!window.FBCulture) throw Error("unavailable");
+        var docs = await FBCulture.searchBooks(q);
         if (serial !== lookupSerial || !s.isConnected) return;
         if (!docs.length) { fd.textContent = t("noCover"); return; }
         fd.innerHTML = docs.map(function (d, i) {
@@ -663,7 +651,7 @@ html.nb-skin .sheet .item>div { overflow-wrap:anywhere; }
         };
       } catch (_) {
         if (serial === lookupSerial && s.isConnected) fd.textContent = t("offCover");
-      } finally { clearTimeout(timeout); if (serial === lookupSerial) button.disabled = false; }
+      } finally { if (serial === lookupSerial) button.disabled = false; }
     };
     f.onsubmit = function (e) {
       e.preventDefault(); var tt = $("#tt", s), tp = $("#tp", s);
