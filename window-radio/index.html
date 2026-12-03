@@ -164,10 +164,12 @@
     <h1 id="doneT"></h1>
     <p id="doneB"></p>
     <div class="row"><button class="btn" id="again" type="button"></button><button class="btn ghost" id="backWin" type="button"></button></div>
+    <div id="wrExchange"></div>
     <div id="wrCulture"></div>
   </section>
 </main>
 <footer id="foot" class="np"></footer>
+<script src="/fbkit/culture-exchange.js"></script>
 <script src="/fbkit/culture.js"></script>
 <script>if(window.FBCulture)FBCulture.mountMusic(document.getElementById("wrCulture"));</script>
 <script src="./words.js?v=6"></script>
@@ -623,6 +625,7 @@ function tape(){const c=buildCfg();if(S.side==='B'){c.seed=hash(c.seed+'B');c.mo
 const TBS=['dawn','morning','afternoon','evening','night','late'];
 function code(c){return[c.d,c.tb,c.weather,c.mood,c.fid,c.eve,S.side].join('.')}
 function shareUrl(){return location.origin+location.pathname+'#t='+code(cfg)}
+if(window.FBExchange)FBExchange.mount($('wrExchange'),{kind:'tape',fixed:true,get:()=>cfg?{title:tapeTitle(cfg),source:'https://www.after-hours.work/window-radio/#t='+code(cfg)}:{}});
 function readShare(){
   const m=/#t=([\w.-]+)/.exec(location.hash);if(!m)return null;
   const[d,tb,w,mo,f,e,sd]=m[1].split('.');

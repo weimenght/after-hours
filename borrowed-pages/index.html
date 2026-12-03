@@ -278,6 +278,7 @@ details summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0;mi
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr" data-i="search">Search</span><input id="q" type="search" enterkeyhint="search" autocomplete="off" data-ip="search"><button type="button" id="qx" hidden data-ia="clear">✕</button></label>
       <button class="btn pri" id="lendB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i="lend">Lend a book</span></button>
     </div>
+    <div id="bpExchange"></div>
   </section>
   <nav class="rooms" id="rooms" role="tablist"></nav>
   <div class="tools">
@@ -298,6 +299,7 @@ details summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0;mi
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/fbkit/culture-exchange.js"></script>
 <script src="/fbkit/culture.js"></script>
 <script>
 /* Borrowed Pages, the app: the same house, shelves and keychain as Nearby's Borrowed Pages (town_books_* on Nearby's server,
@@ -553,6 +555,7 @@ details summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0;mi
       '<div class="lcard"><h4>' + esc(t("keepers")) + '</h4><ol id="lin"><li class="cur">' + esc(b.owner_name) + " <small>" + esc(t("now")) + "</small></li></ol></div>" +
       '<div class="acts">' + acts + '</div><button class="quiet" type="button" data-act="share">↗ ' + esc(t("share")) + "</button>" +
       (b.cover ? ' <button class="quiet" type="button" data-act="covers" style="margin-left:14px">' + esc(coversOk() ? t("coversOff") : t("covers")) + "</button>" : "") + "</div></div>", "", function () { openBook(id); });
+    if(window.FBExchange) FBExchange.mount(s,{kind:"book",title:b.title,creator:b.author,fixed:true,readOnly:!me});
     rest("town_books_lineage?select=owner_name,line,since&book_id=eq." + encodeURIComponent(b.id) + "&order=since.asc").then(function (rows) {
       var L = $("#lin", s); if (!rows || !rows.length || !L) return;
       L.innerHTML = rows.map(function (r, i) { var cur = i === rows.length - 1; return "<li" + (cur ? ' class="cur"' : "") + ">" + esc(r.owner_name) + " <small>" + esc(i ? t("l_hand") : t("l_in")) + " · " + esc(date(r.since)) + (cur ? " · " + esc(t("now")) : "") + "</small></li>"; }).join("");
@@ -733,6 +736,7 @@ details summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:8px 0;mi
   /* language menu */
 
   /* wiring */
+  if(window.FBExchange) FBExchange.mount($("#bpExchange"),{kind:"book"});
   $("#lendB").onclick = function () { lendForm(); }; if ($("#privB")) $("#privB").onclick = privacy;
   $("#rooms").onclick = function (e) { var b = e.target.closest("[data-room]"); if (!b) return; room = b.dataset.room; roomTabs(); render(); };
   $("#fFree").onclick = function () { fFree = !fFree; this.setAttribute("aria-pressed", String(fFree)); render(); };
