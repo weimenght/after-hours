@@ -2,10 +2,12 @@
   (function () {
     var room = document.getElementById("room-studio"); if (!room || !window.JBW) return;
     var inner = room.querySelector(".room-inner") || room;
-    var st = document.createElement("style"); st.textContent = "#room-studio .room-inner>*:not(#jbRoom){display:none!important}#jbRoom{padding:6px 0 18px}#jbRoom .jbc-make{display:flex;width:max-content;margin:18px auto 0}";
+    var st = document.createElement("style"); st.textContent = "#room-studio .room-inner>*:not(#jbRoom):not(#jbCulture){display:none!important}#jbRoom{padding:6px 0 18px}#jbRoom .jbc-make{display:flex;width:max-content;margin:18px auto 0}";
     document.head.appendChild(st);
     var box = document.createElement("div"); box.id = "jbRoom"; inner.insertBefore(box, inner.firstChild);
     JBW.mount(box, { venue: "bar" });
+    // Real recordings are cultural references, never jukebox queue items.
+    if (window.FBCulture) { var culture = document.createElement("div"); culture.id = "jbCulture"; inner.appendChild(culture); FBCulture.mountMusic(culture); }
     /* no "make a tune" link: Same Song closed (Nov 14); the jukebox only plays */
     JB.watch();
     /* walking into the room turns it on */

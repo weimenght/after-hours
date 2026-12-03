@@ -2,7 +2,7 @@
 window.WR_W = {
   app: ["Window Radio", "窗边电台", "窗邊電台", "Radio de la Ventana", "Ràdio de la Finestra"],
   lang: ["Language", "语言", "語言", "Idioma", "Idioma"],
-  device: ["Made on this device, nothing sent", "在这台设备上生成，什么都不发送", "在這台裝置上生成，什麼都不傳送", "Se crea en este dispositivo, no se envía nada", "Es crea en aquest dispositiu, no s'envia res"],
+  device: ["Tapes are made on this device", "磁带在这台设备上生成", "錄音帶在這台裝置上生成", "Las cintas se crean en este dispositivo", "Les cintes es creen en aquest dispositiu"],
   ah: ["After hours ↗", "下班以后 ↗", "下班以後 ↗", "Fuera de horario ↗", "Fora d'hores ↗"],
   moodQ: ["How are you, right now?", "你现在感觉怎么样？", "你現在感覺怎麼樣？", "¿Cómo estás ahora mismo?", "Com estàs ara mateix?"],
   moodSub: ["Your answer tunes the tape. So does the day, the hour and the sky.", "你的回答会调出这盘磁带。今天星期几、几点钟、天色如何，也都算数。", "你的回答會調出這盤磁帶。今天星期幾、幾點鐘、天色如何，也都算數。", "Tu respuesta afina la cinta. También el día, la hora y el cielo.", "La teva resposta afina la cinta. També el dia, l'hora i el cel."],
