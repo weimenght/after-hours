@@ -221,6 +221,7 @@ a{color:var(--accent)}
 <footer class="foot wrap" id="foot"><a href="/nearby/" data-i="nearbyLink">Nearby</a> <a class="ah" id="ahA" href="https://www.after-hours.work/" target="_blank" rel="noopener"><span data-i="ah">After hours</span> ↗</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/fbkit/culture-exchange.js"></script>
 <script>
 /* Come Over, the app: the same invitations as Nearby's Come Over (town_party_* on Nearby's server through party_create /
    edit / get / rsvp / forget, plus party_tz once its migration is in), the same #p=CODE links and the same fb_party list
@@ -416,6 +417,7 @@ a{color:var(--accent)}
       '<section class="town"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="7" width="10" height="8" fill="#e8b8a0"/><rect x="2" y="5" width="12" height="2" fill="#5a2a1e"/><rect x="4" y="3" width="8" height="2" fill="#5a2a1e"/><rect x="5" y="9" width="2" height="2" fill="#f6c84a"/><rect x="9" y="9" width="2" height="2" fill="#f6c84a"/><rect x="7" y="12" width="2" height="3" fill="#2f5a3a"/><rect x="11" y="4" width="2" height="3" fill="#e0405a"/></svg><div><b>' +
       esc(t("inTown")) + "</b><span>" + esc(t("same")) + '</span></div><a class="btn sm" href="/nearby/?at=%2Fnearby%2Fcome-over%2F">' + esc(t("walk")) + "</a></section>";
     drawPopo();
+    if(window.FBExchange){var host=document.createElement('div');$('#main .hero').appendChild(host);FBExchange.gathering(host,function(draft){planForm(false,draft);});}
   }
 
   /* ---------- the invitation ---------- */
@@ -526,8 +528,8 @@ a{color:var(--accent)}
   }
 
   /* ---------- plan or change one ---------- */
-  function planForm(edit) {
-    var e = edit && ev ? ev : {}, items = (e.items || []).slice(), pre = t("PRESET").split("|").concat(window.FBWinterNative?FBWinterNative.menu():[]).filter(function(x,i,a){return a.indexOf(x)===i;}), extra = items.filter(function (i) { return pre.indexOf(i) < 0; });
+  function planForm(edit, draft) {
+    var e = edit && ev ? ev : (draft || {}), items = (e.items || []).slice(), pre = t("PRESET").split("|").concat(window.FBWinterNative?FBWinterNative.menu():[]).filter(function(x,i,a){return a.indexOf(x)===i;}), extra = items.filter(function (i) { return pre.indexOf(i) < 0; });
     var tm = parseTime(e.time), timeVal = tm ? pad(tm.h) + ":" + pad(tm.m) : (e.time || ""), timeType = !e.time || tm ? "time" : "text";
     function chipsHtml() { return pre.concat(extra).map(function (i) { return '<button type="button" class="chip" data-pick="' + esc(i) + '" aria-pressed="' + (items.indexOf(i) >= 0) + '"><span class="cl">' + esc(i) + "</span></button>"; }).join(""); }
     var s = sheet("<h3>" + esc(t(edit ? "f_hEdit" : "f_h")) + '</h3><div class="f">' +
