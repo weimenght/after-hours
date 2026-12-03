@@ -1,12 +1,5 @@
-    /* =====================================================================
-       DATA LAYER — Supabase when configured, this browser otherwise.
-       1) Run supabase-setup.sql in your project's SQL editor.
-       2) Paste your Project URL and anon public key below.
-       ===================================================================== */
-    const SUPABASE_CONFIG = {
-      url: 'https://uxbozndyjqizcxpzvjko.supabase.co',      // e.g. 'https://abcdxyz.supabase.co'
-      anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4Ym96bmR5anFpemN4cHp2amtvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNTQ2MDMsImV4cCI6MjEwNzkzMDYwM30.PZn_0AHNlof5se5N3cZNo2hv2ohjHV-oLLyKn6IFwME'   // Project Settings → API → anon public key
-    };
+    // The site configuration is loaded before this script. Missing configuration keeps browser-only mode.
+    const SUPABASE_CONFIG = window.FB_SUPABASE || {};
 
     function esc(s) {
       return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
