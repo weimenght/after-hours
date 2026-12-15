@@ -81,6 +81,19 @@
       ridge(ridges[0], P, [40, 70, 60], t);   /* the far shore and its trees */
       var top = H * 0.8; g.fillStyle = rgb(lit([30, 60, 45], P, 0.5)); for (var x4 = 0; x4 < W; x4 += 9) { var th = 14 + Math.abs(Math.sin(x4 * 0.13 + seed)) * 26; g.beginPath(); g.moveTo(x4 - 6, top); g.lineTo(x4, top - th); g.lineTo(x4 + 6, top); g.fill(); }
       water(top, P, t, [30, 60, 80], true);
+    /* Coming Home: an ordinary gift box, half hidden by the near-shore bush. */
+      if(window.FBCanon){
+        var chSecond=Math.floor(Date.now()/1000);
+        if(frame.chSecond!==chSecond){frame.chSecond=chSecond;frame.chDay=FBCanon.townDate();}
+        if(frame.chDay>='2026-12-07'&&frame.chDay<'2026-12-25'){
+          var cx=Math.round(W*.16),cy=Math.round(H*.90),sz=Math.max(1,Math.min(2,Math.round(W/500)));
+          g.save();g.fillStyle=rgb(lit([68,79,47],P,.35));g.beginPath();g.ellipse(cx,cy+13*sz,29*sz,16*sz,0,0,TAU);g.fill();
+          g.fillStyle=rgb(lit([139,104,72],P,.35));g.fillRect(cx-7*sz,cy-3*sz,17*sz,12*sz);
+          g.fillStyle=rgb(lit([174,139,91],P,.35));g.fillRect(cx-8*sz,cy-4*sz,19*sz,3*sz);
+          g.fillStyle=rgb(lit([135,55,44],P,.35));g.fillRect(cx,cy-4*sz,2*sz,13*sz);
+          g.fillStyle=rgb(lit([56,72,44],P,.35));g.beginPath();g.ellipse(cx-9*sz,cy+7*sz,13*sz,11*sz,0,0,TAU);g.ellipse(cx+9*sz,cy+13*sz,16*sz,9*sz,0,0,TAU);g.fill();g.restore();
+        }
+      }
     }
     else if (SCENE === "forest") {
       trees.forEach(function (tr) {
